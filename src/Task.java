@@ -49,4 +49,9 @@ public class Task implements Serializable {
         String status = isComplete ? "[X]" : "[ ]";
         return status + " " + description + " (Priority: " + priority + ")";
     }
+
+    public String toJson() {
+        return String.format("{\"description\": \"%s\", \"priority\": \"%s\", \"isComplete\": %b}",
+                description.replace("\"", "\\\""), priority.replace("\"", "\\\""), isComplete);
+    }
 }

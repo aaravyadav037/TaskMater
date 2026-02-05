@@ -11,6 +11,10 @@ public class TaskManager {
         loadTasks();
     }
 
+    public List<Task> getTasks() {
+        return tasks;
+    }
+
     public void addTask(String description, String priority) {
         Task newTask = new Task(description, priority);
         tasks.add(newTask);
